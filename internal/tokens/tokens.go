@@ -12,7 +12,7 @@ const (
 )
 
 type Token struct {
-	Plaintext string    `json:"token"`
+	Plaintext string    `json:"tokens"`
 	Hash      []byte    `json:"-"`
 	UserID    int       `json:"-"`
 	Expiry    time.Time `json:"expiry"`
