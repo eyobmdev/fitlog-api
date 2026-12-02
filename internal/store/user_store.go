@@ -1,6 +1,7 @@
 package store
 
-import (
+import (		
+	"crypto/sha256"
 	"time"
 	"errors"
 	"database/sql"
@@ -71,7 +72,7 @@ type UserStore interface {
 	CreateUser(*User) error
 	GetUserByUsername(username string) (*User, error)
 	UpdateUser(*User) error
-	GetUserToken(scope,plaintextPassword string) (User,error) 
+	GetUserToken(scope,plaintextToken string) (*User,error) 
 }
 
 func (s *PostgresUserStore) CreateUser(user *User) error {
@@ -151,10 +152,10 @@ func (s *PostgresUserStore) GetUserToken(
     plaintextToken string,
 ) (*User, error) {
 
-    // 1. Hash the plaintext token received from the client.
+    //  Hash the plaintext token received from the client.
     tokenHash := sha256.Sum256([]byte(plaintextToken))
 
-    // 2. Find the user who owns this token.
+    // Find the user who owns this token.
     query := `
         SELECT
             u.id,
@@ -170,10 +171,10 @@ func (s *PostgresUserStore) GetUserToken(
           AND t.expiry > $3
     `
 
-    // 3. Prepare a User struct to receive the database values.
+    // Prepare a User struct to receive the database values.
     user := &User{}
 
-    // 4. Execute the query and put the returned values into User.
+    // Execute the query and put the returned values into User.
     err := s.db.QueryRow(
         query,
         tokenHash[:],
@@ -188,16 +189,16 @@ func (s *PostgresUserStore) GetUserToken(
         &user.UpdatedAt,
     )
 
-    // 5. No matching token/user was found.
+    // No matching token/user was found.
     if errors.Is(err, sql.ErrNoRows) {
         return nil, nil
     }
 
-    // 6. Handle actual database errors.
+    // Handle actual database errors.
     if err != nil {
         return nil, err
     }
 
-    // 7. Return the authenticated user.
+    // Return the authenticated user.
     return user, nil
 }
