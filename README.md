@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00ADD8,100:336791&height=220&section=header&text=FitLog%20API&fontSize=60&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Track%20workouts%20%26%20exercises%20%E2%80%94%20fast%2C%20simple%2C%20reliable&descAlignY=60&descSize=18" alt="FitLog API banner" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00ADD8,100:336791&height=220&section=header&text=FitLog%20API&fontSize=60&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Track%20workouts%20and%20exercises%20-%20fast%2C%20simple%2C%20reliable&descAlignY=60&descSize=18" alt="FitLog API banner" width="100%"/>
 
 <a href="https://github.com/eyobmdev/fitlog-api">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=00ADD8&center=true&vCenter=true&width=600&lines=Log+your+workouts+%F0%9F%92%AA;Manage+exercises+%F0%9F%8F%8B%EF%B8%8F;Built+with+Go+%2B+Chi+%2B+PostgreSQL+%F0%9F%9A%80;Ship+it+with+Docker+%F0%9F%90%B3" alt="Typing animation" />
